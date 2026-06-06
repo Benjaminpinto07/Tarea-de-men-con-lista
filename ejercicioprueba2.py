@@ -82,7 +82,7 @@ while True:
             
             total_reservas = sum(r['cantidad'] for r in historial_reservas if r['tipo'] == "RESERVA")
             total_cancelaciones = sum(r['cantidad'] for r in historial_reservas if r['tipo'] == "CANCELACIÓN")
-            print(f"\n📊 Estadísticas:")
+            print(f"\nEstadísticas:")
             print(f"   Total reservados: {total_reservas} cupos")
             print(f"   Total cancelados: {total_cancelaciones} cupos")
             print(f"   Cupos actuales: {cant_cupos}")

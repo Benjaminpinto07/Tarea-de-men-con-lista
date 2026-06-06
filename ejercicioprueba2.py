@@ -2,7 +2,7 @@ import os, time
 
 cant_cupos = 75
 cant_maxima = 75
-historial_reservas = []  # LISTA para guardar el historial de reservas
+historial_reservas = []  
 
 while True:
     os.system("cls")
@@ -28,13 +28,12 @@ while True:
             cant_soli = int(input("Ingrese la cantidad de cupos que quiere: "))
             if cant_soli <= cant_cupos and cant_soli > 0:
                 cant_cupos -= cant_soli
-                # Agregar reserva al HISTORIAL (lista)
                 historial_reservas.append({
                     "tipo": "RESERVA",
                     "cantidad": cant_soli,
                     "fecha": time.strftime("%d/%m/%Y %H:%M:%S")
                 })
-                print(f"✓ ¡Reserva exitosa! Reservaste {cant_soli} cupos")
+                print(f"¡Reserva exitosa! Reservaste {cant_soli} cupos")
                 time.sleep(2)
             elif cant_soli <= 0:
                 print("Error! La cantidad debe ser mayor a 0")
@@ -52,13 +51,12 @@ while True:
             canc_reser = int(input("Ingrese la cantidad de reservas que quiere cancelar: "))
             if canc_reser > 0 and canc_reser <= (cant_maxima - cant_cupos):
                 cant_cupos += canc_reser
-                # Agregar cancelación al HISTORIAL (lista)
                 historial_reservas.append({
                     "tipo": "CANCELACIÓN",
                     "cantidad": canc_reser,
                     "fecha": time.strftime("%d/%m/%Y %H:%M:%S")
                 })
-                print(f"✓ Cancelaste {canc_reser} cupos exitosamente")
+                print(f"Cancelaste {canc_reser} cupos exitosamente")
                 time.sleep(2)
             elif canc_reser <= 0:
                 print("Error! La cantidad debe ser mayor a 0")
@@ -74,16 +72,14 @@ while True:
         os.system("cls")
         print("=== HISTORIAL DE RESERVAS ===\n")
         
-        if len(historial_reservas) == 0:  # Verificar si la lista está vacía
+        if len(historial_reservas) == 0:
             print("No hay reservas registradas aún")
             print("Por favor, realice una reserva en la opción 2")
         else:
             print(f"Total de movimientos: {len(historial_reservas)}\n")
-            # Mostrar todos los elementos de la lista
             for i, registro in enumerate(historial_reservas, 1):
                 print(f"{i}. [{registro['tipo']}] - {registro['cantidad']} cupos - Fecha: {registro['fecha']}")
             
-            # Mostrar estadísticas
             total_reservas = sum(r['cantidad'] for r in historial_reservas if r['tipo'] == "RESERVA")
             total_cancelaciones = sum(r['cantidad'] for r in historial_reservas if r['tipo'] == "CANCELACIÓN")
             print(f"\n📊 Estadísticas:")
@@ -98,7 +94,7 @@ while True:
         print("Gracias por utilizar nuestro software, hasta la próxima")
         print(f"Resumen final: {len(historial_reservas)} movimientos registrados")
         time.sleep(2)
-        break  # Usar break en lugar de exit()
+        break
         
     else:
         print("Error! Debe ingresar una de las opciones del menú")
